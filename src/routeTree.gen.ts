@@ -21,7 +21,7 @@ import { Route as InvestorsRouteImport } from './routes/investors'
 import { Route as MarketRouteImport } from './routes/market'
 import { Route as OpportunitiesRouteImport } from './routes/opportunities'
 import { Route as StartupsRouteImport } from './routes/startups'
-import { Route as OpportunitiesSlugRouteImport } from './routes/opportunities.$slug'
+import { Route as OpportunitiesSlugRouteImport } from './routes/opportunities_.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -84,9 +84,9 @@ const StartupsRoute = StartupsRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const OpportunitiesSlugRoute = OpportunitiesSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => OpportunitiesRoute,
+  id: '/opportunities_/$slug',
+  path: '/opportunities/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -100,7 +100,7 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/investors': typeof InvestorsRoute
   '/market': typeof MarketRoute
-  '/opportunities': typeof OpportunitiesRouteWithChildren
+  '/opportunities': typeof OpportunitiesRoute
   '/startups': typeof StartupsRoute
   '/opportunities/$slug': typeof OpportunitiesSlugRoute
 }
@@ -115,7 +115,7 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/investors': typeof InvestorsRoute
   '/market': typeof MarketRoute
-  '/opportunities': typeof OpportunitiesRouteWithChildren
+  '/opportunities': typeof OpportunitiesRoute
   '/startups': typeof StartupsRoute
   '/opportunities/$slug': typeof OpportunitiesSlugRoute
 }
@@ -131,9 +131,9 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/investors': typeof InvestorsRoute
   '/market': typeof MarketRoute
-  '/opportunities': typeof OpportunitiesRouteWithChildren
+  '/opportunities': typeof OpportunitiesRoute
   '/startups': typeof StartupsRoute
-  '/opportunities/$slug': typeof OpportunitiesSlugRoute
+  '/opportunities_/$slug': typeof OpportunitiesSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -180,7 +180,7 @@ export interface FileRouteTypes {
     | '/market'
     | '/opportunities'
     | '/startups'
-    | '/opportunities/$slug'
+    | '/opportunities_/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -194,8 +194,9 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   InvestorsRoute: typeof InvestorsRoute
   MarketRoute: typeof MarketRoute
-  OpportunitiesRoute: typeof OpportunitiesRouteWithChildren
+  OpportunitiesRoute: typeof OpportunitiesRoute
   StartupsRoute: typeof StartupsRoute
+  OpportunitiesSlugRoute: typeof OpportunitiesSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -284,27 +285,15 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StartupsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/opportunities/$slug': {
-      id: '/opportunities/$slug'
-      path: '/$slug'
+    '/opportunities_/$slug': {
+      id: '/opportunities_/$slug'
+      path: '/opportunities/$slug'
       fullPath: '/opportunities/$slug'
       preLoaderRoute: typeof OpportunitiesSlugRouteImport
-      parentRoute: typeof OpportunitiesRoute
+      parentRoute: typeof rootRouteImport
     }
   }
 }
-
-interface OpportunitiesRouteChildren {
-  OpportunitiesSlugRoute: typeof OpportunitiesSlugRoute
-}
-
-const OpportunitiesRouteChildren: OpportunitiesRouteChildren = {
-  OpportunitiesSlugRoute: OpportunitiesSlugRoute,
-}
-
-const OpportunitiesRouteWithChildren = OpportunitiesRoute._addFileChildren(
-  OpportunitiesRouteChildren,
-)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -317,8 +306,9 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   InvestorsRoute: InvestorsRoute,
   MarketRoute: MarketRoute,
-  OpportunitiesRoute: OpportunitiesRouteWithChildren,
+  OpportunitiesRoute: OpportunitiesRoute,
   StartupsRoute: StartupsRoute,
+  OpportunitiesSlugRoute: OpportunitiesSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

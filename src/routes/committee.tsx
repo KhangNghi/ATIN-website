@@ -28,8 +28,7 @@ function CommitteePage() {
           </>
         }
         lede="Domain experts pre-vet opportunities after AgeTech Capital's initial filter. The committee selects up to three companies per batch. Sponsors and observers never vote."
-        image="/images/diligence.jpg"
-        imageAlt="Materials prepared for a selection review"
+        panel="Payer. Operator. User. Design. Founder."
       />
 
       <section className="texture bg-cream">
