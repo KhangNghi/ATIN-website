@@ -14,6 +14,7 @@ import {
 } from "recharts";
 import { Kicker } from "@/components/layout/kicker";
 import { PageHero } from "@/components/layout/page-hero";
+import { SectorTile } from "@/components/brand/sector-tile";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Button } from "@/components/ui/button";
 import { MARKET_ECONOMY, MARKET_SPEND, SECTORS } from "@/lib/content";
@@ -153,21 +154,9 @@ function MarketPage() {
             Caregiving 2.0.
           </p>
         </div>
-        <div className="mt-10 grid sm:grid-cols-2">
-          {SECTORS.map((sector) => (
-            <Link
-              key={sector.slug}
-              to="/opportunities"
-              search={{ sector: sector.name }}
-              className="group relative isolate min-h-64 overflow-hidden no-underline"
-            >
-              <img src={sector.image} alt="" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
-              <div className="relative flex h-full min-h-64 flex-col justify-end p-6 text-paper sm:p-8">
-                <h3 className="font-display text-2xl">{sector.name}</h3>
-                <p className="mt-2 max-w-sm text-sm text-mist">{sector.summary}</p>
-              </div>
-            </Link>
+        <div className="page-x mx-auto mt-10 grid max-w-page gap-4 sm:grid-cols-2">
+          {SECTORS.map((sector, index) => (
+            <SectorTile key={sector.slug} sector={sector} index={index} />
           ))}
         </div>
       </section>

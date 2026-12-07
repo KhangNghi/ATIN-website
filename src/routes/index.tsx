@@ -9,6 +9,8 @@ import { ANGEL_BENEFITS, COMMITTEE, COMMITTEE_LENSES, DEALS, SECTORS, SITE } fro
 import { DealLogo } from "@/components/deals/deal-logo";
 import { MemberPhoto } from "@/components/committee/member-photo";
 import { pageHead } from "@/lib/seo";
+import { BrandArrow } from "@/components/brand/brand-arrow";
+import { SectorTile } from "@/components/brand/sector-tile";
 
 const PORTFOLIO_WORDS: Record<number, string> = {
   4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten",
@@ -29,18 +31,14 @@ function Home() {
 
   return (
     <SiteShell overHero>
-      <section id="site-hero" className="relative min-h-dvh overflow-hidden bg-ink text-paper">
-        <img
-          src="/images/hero-living.jpg"
-          alt=""
-          className="hero-still absolute inset-0 size-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/20" />
-        <div className="page-x relative mx-auto flex min-h-dvh max-w-page flex-col justify-end pb-14 pt-32 sm:pb-20">
-          <p className="text-micro text-mist/80 rise-in">
+      <section id="site-hero" className="brand-glow on-dark relative isolate overflow-hidden text-paper">
+        <BrandArrow className="pointer-events-none absolute -right-[8%] bottom-[-12%] hidden w-[46rem] text-paper/[0.04] lg:block" />
+        <BrandArrow className="pointer-events-none absolute right-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] top-32 hidden w-28 text-sun-light lg:block" />
+        <div className="page-x relative mx-auto flex min-h-[44rem] max-w-page flex-col justify-end pb-14 pt-32 sm:min-h-[48rem] sm:pb-20">
+          <p className="text-micro text-sun-light rise-in">
             A curated angel syndicate · 2026
           </p>
-          <h1 className="font-display text-display mt-5 max-w-[13ch] text-paper rise-in-2">
+          <h1 className="font-display mt-5 max-w-[16ch] text-[clamp(2.6rem,1.4rem+4.6vw,5.25rem)] leading-[1.04] text-paper rise-in-2">
             Invest in the <em>bright future</em> of aging
           </h1>
           <p className="text-lede mt-6 max-w-md text-mist/90 rise-in-3">
@@ -49,7 +47,7 @@ function Home() {
             and longevity technology.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 rise-in-4">
-            <Button asChild size="lg" variant="cream">
+            <Button asChild size="lg" variant="onDark">
               <a href={SITE.inviteUrl} target="_blank" rel="noreferrer">
                 {SITE.inviteLabel}
                 <ArrowUpRight className="size-4" />
@@ -62,7 +60,7 @@ function Home() {
               Apply as a founder
             </Link>
           </div>
-          <p className="mt-16 max-w-lg text-micro leading-relaxed text-mist/65">
+          <p className="mt-16 max-w-lg border-t border-paper/15 pt-6 text-micro leading-relaxed text-mist/80">
             Developed by{" "}
             <a
               href={SITE.poweredByUrl}
@@ -245,15 +243,10 @@ function Home() {
         </div>
       </section>
 
-      <section className="grid lg:grid-cols-[1.15fr_0.85fr]">
-        <div className="relative min-h-[28rem] overflow-hidden bg-ink">
-          <img
-            src="/images/diligence.jpg"
-            alt=""
-            className="absolute inset-0 size-full object-cover opacity-70"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/15" />
-          <div className="page-x relative flex h-full min-h-[28rem] flex-col justify-end py-12 text-paper lg:px-12">
+      <section className="page-x mx-auto grid max-w-page gap-4 py-4 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="brand-glow on-dark relative isolate min-h-[24rem] overflow-hidden rounded-3xl lg:min-h-[28rem]">
+          <BrandArrow className="pointer-events-none absolute top-10 right-10 w-12 text-sun-light" />
+          <div className="relative flex h-full min-h-[24rem] flex-col justify-end p-8 text-paper sm:p-10 lg:min-h-[28rem] lg:p-12">
             <Kicker inverted>Angels</Kicker>
             <h2 className="font-display text-title mt-4 max-w-md">
               Vetted deal flow, SPV mechanics, and a founder Q&A before you commit.
@@ -270,14 +263,9 @@ function Home() {
             </Link>
           </div>
         </div>
-        <div className="relative min-h-[22rem] overflow-hidden bg-sage lg:min-h-[28rem]">
-          <img
-            src="/images/still-sunroom.jpg"
-            alt=""
-            className="absolute inset-0 size-full object-cover opacity-50"
-          />
-          <div className="absolute inset-0 bg-sage/45" />
-          <div className="page-x relative flex h-full min-h-[22rem] flex-col justify-end py-12 text-paper lg:px-12">
+        <div className="brand-glow-teal on-dark relative isolate min-h-[22rem] overflow-hidden rounded-3xl lg:min-h-[28rem]">
+          <BrandArrow className="pointer-events-none absolute -right-10 -bottom-12 w-64 text-paper/[0.08]" />
+          <div className="relative flex h-full min-h-[22rem] flex-col justify-end p-8 text-paper sm:p-10 lg:min-h-[28rem] lg:p-12">
             <Kicker inverted>Startups</Kicker>
             <h2 className="font-display text-title mt-4 max-w-md">
               A two-week window, a founder Q&A, and one line on the cap table.
@@ -301,31 +289,9 @@ function Home() {
           <Kicker>Where we look</Kicker>
           <h2 className="font-display text-title mt-4">Four thesis verticals</h2>
         </div>
-        <div className="mt-12 grid lg:grid-cols-2">
+        <div className="page-x mx-auto mt-12 grid max-w-page gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {SECTORS.map((sector, index) => (
-            <Link
-              key={sector.slug}
-              to="/opportunities"
-              search={{ sector: sector.name }}
-              className={
-                index === 0
-                  ? "group relative isolate min-h-[28rem] overflow-hidden no-underline lg:row-span-3 lg:min-h-full"
-                  : "group relative isolate min-h-52 overflow-hidden no-underline"
-              }
-            >
-              <img
-                src={sector.image}
-                alt=""
-                className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-ink/10" />
-              <div className="relative flex h-full min-h-52 flex-col justify-end p-6 text-paper sm:p-8 lg:min-h-0">
-                <h3 className="font-display text-2xl lg:text-3xl">{sector.name}</h3>
-                <p className="mt-2 max-w-sm text-sm text-mist opacity-90">
-                  {sector.summary}
-                </p>
-              </div>
-            </Link>
+            <SectorTile key={sector.slug} sector={sector} index={index} className="lg:min-h-80" />
           ))}
         </div>
       </section>
@@ -334,12 +300,12 @@ function Home() {
         <div className="page-x mx-auto max-w-page py-20 sm:py-28">
           <blockquote className="relative max-w-4xl sm:pl-4">
             <span
-              className="font-display pointer-events-none absolute -top-3 -left-1 text-6xl leading-none text-sage sm:-left-7 sm:text-7xl"
+              className="font-display pointer-events-none absolute -top-3 -left-1 text-6xl leading-none text-sun sm:-left-7 sm:text-7xl"
               aria-hidden
             >
               “
             </span>
-            <p className="font-display text-display text-ink">
+            <p className="font-display text-title text-ink">
               The AgeTech Investor Network is going to give angel investors
               access to a very unique deal flow pipeline.”
             </p>

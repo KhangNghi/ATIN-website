@@ -35,8 +35,7 @@ function InvestorsPage() {
           </>
         }
         lede="Vetted deal flow from the Expert Selection Committee, SPV mechanics with shared costs, and a founder Q&A before each close."
-        image="/images/diligence.jpg"
-        imageAlt="Investors reviewing diligence materials"
+        panel="You decide deal by deal. ATIN is not a fund."
         actions={
           <>
             <Button asChild size="lg">

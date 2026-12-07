@@ -26,8 +26,7 @@ function EventsPage() {
           </>
         }
         lede="Each commitment window includes a live founder Q&A. Recordings go to signed members. Dates are shared with members."
-        image="/images/diligence.jpg"
-        imageAlt="Investment materials on a table"
+        panel="A live founder Q&A in every commitment window."
       />
       <section className="page-x mx-auto max-w-page py-16 sm:py-20">
         <ol>
