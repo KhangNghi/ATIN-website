@@ -17,15 +17,15 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "A curated angel syndication platform developed by AgeTech Capital in collaboration with The AgeTech Collaborative by AARP.",
+          "A curated angel syndication platform developed by AgeTech Capital in collaboration with The AgeTech Collaborative from AARP.",
       },
-      { name: "theme-color", content: "#121a18" },
+      { name: "theme-color", content: "#0b1724" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
   }),
   notFoundComponent: RootNotFound,

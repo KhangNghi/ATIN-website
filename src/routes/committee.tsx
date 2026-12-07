@@ -4,9 +4,17 @@ import { Kicker } from "@/components/layout/kicker";
 import { PageHero } from "@/components/layout/page-hero";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Button } from "@/components/ui/button";
+import { LinkedInIcon } from "@/components/committee/linkedin-icon";
+import { MemberPhoto } from "@/components/committee/member-photo";
 import { COMMITTEE, COMMITTEE_LENSES } from "@/lib/content";
+import { pageHead, pageTitle } from "@/lib/seo";
 
-export const Route = createFileRoute("/committee")({ component: CommitteePage });
+export const Route = createFileRoute("/committee")({
+  head: () => pageHead({
+    title: pageTitle("Expert Selection Committee"),
+    description: "Meet the payer, operator, user, design, and founder experts who score every company before it reaches ATIN members.",
+  }),
+  component: CommitteePage });
 
 function CommitteePage() {
   return (
@@ -20,8 +28,7 @@ function CommitteePage() {
           </>
         }
         lede="Domain experts pre-vet opportunities after AgeTech Capital's initial filter. The committee selects up to three companies per batch. Sponsors and observers never vote."
-        image="/images/diligence.jpg"
-        imageAlt="Materials prepared for a selection review"
+        panel="Payer. Operator. User. Design. Founder."
       />
 
       <section className="texture bg-cream">
@@ -60,14 +67,46 @@ function CommitteePage() {
             {COMMITTEE.map((member) => (
               <li
                 key={member.name}
-                className="grid gap-2 border-t border-ink/10 py-8 md:grid-cols-[8rem_1fr_1.3fr] md:gap-10 md:py-10"
+                className="grid grid-cols-[5rem_1fr] gap-x-5 gap-y-4 border-t border-ink/10 py-8 sm:grid-cols-[7rem_1fr] sm:gap-x-8 md:grid-cols-[7rem_1fr_1.1fr] md:gap-10 md:py-10"
               >
-                <p className="text-micro text-sage">{member.lens}</p>
-                <div>
-                  <h3 className="font-display text-3xl">{member.name}</h3>
+                <MemberPhoto member={member} className="w-20 sm:w-28" />
+                <div className="min-w-0">
+                  <p className="text-micro text-sage">{member.lens}</p>
+                  <h3 className="font-display mt-2 text-2xl sm:text-3xl">{member.name}</h3>
                   <p className="mt-2 text-sm text-ink">{member.role}</p>
+                  <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+                    <a
+                      href={member.org.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex h-8 items-center"
+                      aria-label={`${member.org.name} website`}
+                      title={member.org.name}
+                    >
+                      <img
+                        src={member.org.logo}
+                        alt={`${member.org.name} logo`}
+                        loading="lazy"
+                        className="brand-mark h-6 w-auto max-w-[9rem] object-contain object-left"
+                      />
+                    </a>
+                    {member.linkedin ? (
+                      <a
+                        href={member.linkedin}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex h-8 items-center gap-1.5 text-sm text-moss hover:text-ink"
+                        aria-label={`${member.name} on LinkedIn (opens in a new tab)`}
+                      >
+                        <LinkedInIcon className="size-4 text-[#0A66C2]" />
+                        LinkedIn
+                      </a>
+                    ) : null}
+                  </div>
                 </div>
-                <p className="text-sm leading-relaxed text-moss md:pt-1">{member.bio}</p>
+                <p className="col-span-2 text-sm leading-relaxed text-moss md:col-span-1 md:pt-7">
+                  {member.bio}
+                </p>
               </li>
             ))}
           </ul>

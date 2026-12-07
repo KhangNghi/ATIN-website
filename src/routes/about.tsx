@@ -6,8 +6,14 @@ import { PageHero } from "@/components/layout/page-hero";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Button } from "@/components/ui/button";
 import { PARTNERS, SITE } from "@/lib/content";
+import { pageHead, pageTitle } from "@/lib/seo";
 
-export const Route = createFileRoute("/about")({ component: AboutPage });
+export const Route = createFileRoute("/about")({
+  head: () => pageHead({
+    title: pageTitle("About"),
+    description: "ATIN is developed by AgeTech Capital in collaboration with the AgeTech Collaborative™ from AARP.",
+  }),
+  component: AboutPage });
 
 function AboutPage() {
   return (
@@ -21,8 +27,7 @@ function AboutPage() {
           </>
         }
         lede={`Developed by AgeTech Capital in collaboration with ${SITE.partner}. ATIN connects accredited angels to pre-vetted deal flow and consolidates commitments through SPVs.`}
-        image="/images/caregiving.jpg"
-        imageAlt="Hands sharing a table in a domestic care setting"
+        panel="Developed by AgeTech Capital with the AgeTech Collaborative™ from AARP."
       />
 
       <section className="texture bg-cream">
@@ -60,7 +65,8 @@ function AboutPage() {
         <div className="page-x mx-auto grid max-w-page lg:grid-cols-2">
           <article className="border-b border-ink/10 py-16 lg:border-r lg:border-b-0 lg:pr-16">
             <Kicker>Developed by</Kicker>
-            <h2 className="font-display mt-4 text-4xl">AgeTech Capital</h2>
+            <img src="/committee/orgs/agetech-capital.svg" alt="" className="brand-mark mt-6 h-12 w-auto" />
+            <h2 className="font-display mt-5 text-3xl">AgeTech Capital</h2>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-moss">
               Four partners, each with 25+ years in venture, healthcare, or
               operating roles across North America. Thesis areas include
@@ -79,7 +85,8 @@ function AboutPage() {
           </article>
           <article className="py-16 lg:pl-16">
             <Kicker>In collaboration with</Kicker>
-            <h2 className="font-display mt-4 text-4xl">{SITE.partner}</h2>
+            <img src="/committee/orgs/agetech-collaborative.svg" alt="" className="brand-mark mt-6 h-12 w-auto" />
+            <h2 className="font-display mt-5 text-3xl">{SITE.partner}</h2>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-moss">
               AARP's accelerator and startup ecosystem program, and ATIN's
               primary ecosystem sourcing channel. The Collaborative is

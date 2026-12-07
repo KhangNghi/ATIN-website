@@ -4,16 +4,26 @@ import { useEffect, useState } from "react";
 import { Kicker } from "@/components/layout/kicker";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Badge } from "@/components/ui/badge";
+import { YcBadge } from "@/components/deals/yc-badge";
 import { Button } from "@/components/ui/button";
 import { DEALS, SITE, getDeal } from "@/lib/content";
+import { pageHead } from "@/lib/seo";
 import { useWatchlist } from "@/lib/watchlist";
 
-export const Route = createFileRoute("/opportunities/$slug")({
+export const Route = createFileRoute("/opportunities_/$slug")({
   loader: ({ params }) => {
     const deal = getDeal(params.slug);
     if (!deal) throw notFound();
     return { deal };
   },
+  head: ({ loaderData }) =>
+    loaderData
+      ? pageHead({
+          title: `${loaderData.deal.name} | ${SITE.name}`,
+          description: `${loaderData.deal.tagline} ${loaderData.deal.summary}`,
+          path: `/opportunities/${loaderData.deal.slug}`,
+        })
+      : {},
   component: DealPage,
 });
 
@@ -31,8 +41,8 @@ function DealPage() {
   return (
     <SiteShell>
       <article>
-        <div className="grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-          <div className="page-x flex flex-col justify-end py-12 sm:py-16 lg:max-w-none lg:pr-16 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
+        <div className="page-x mx-auto grid max-w-page gap-10 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
+          <div className="flex flex-col justify-end">
             <Link
               to="/opportunities"
               className="inline-flex items-center gap-2 text-sm text-moss hover:text-ink"
@@ -46,7 +56,8 @@ function DealPage() {
               <Badge variant="mist">{deal.status}</Badge>
               {deal.exit ? <Badge variant="ink">Exit</Badge> : null}
             </div>
-            <h1 className="font-display text-display mt-5 text-ink">{deal.name}</h1>
+            <h1 className="font-display text-display mt-6 text-ink">{deal.name}</h1>
+            {deal.ycBatch ? <YcBadge batch={deal.ycBatch} className="mt-3" /> : null}
             <p className="mt-4 text-lg text-moss">{deal.tagline}</p>
             <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
               {deal.summary}
@@ -54,7 +65,13 @@ function DealPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild>
                 <a href={SITE.portalUrl} target="_blank" rel="noreferrer">
-                  Portal
+                  Member portal
+                  <ArrowUpRight className="size-4" />
+                </a>
+              </Button>
+              <Button asChild variant="outline">
+                <a href={deal.website} target="_blank" rel="noreferrer">
+                  Company website
                   <ArrowUpRight className="size-4" />
                 </a>
               </Button>
@@ -64,8 +81,15 @@ function DealPage() {
               </Button>
             </div>
           </div>
-          <div className="relative min-h-72 overflow-hidden lg:min-h-[28rem]">
-            <img src={deal.image} alt="" className="absolute inset-0 size-full object-cover" />
+          <div>
+            <div className="flex h-full min-h-64 flex-col items-center justify-center gap-5 rounded-3xl bg-cream p-10 lg:min-h-[24rem]">
+              <img
+                src={deal.logo}
+                alt={`${deal.name} logo`}
+                className="brand-mark max-h-20 w-auto max-w-[72%] object-contain sm:max-h-24"
+              />
+              {deal.ycBatch ? <YcBadge batch={deal.ycBatch} /> : null}
+            </div>
           </div>
         </div>
 

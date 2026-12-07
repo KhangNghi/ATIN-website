@@ -9,8 +9,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { SITE } from "@/lib/content";
+import { pageHead, pageTitle } from "@/lib/seo";
 
-export const Route = createFileRoute("/contact")({ component: ContactPage });
+export const Route = createFileRoute("/contact")({
+  head: () => pageHead({
+    title: pageTitle("Contact"),
+    description: "Write the AgeTech Investor Network team.",
+  }),
+  component: ContactPage });
 
 function ContactPage() {
   const [sent, setSent] = useState(false);

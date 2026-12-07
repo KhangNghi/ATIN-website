@@ -3,11 +3,11 @@ export const SITE = {
   short: "ATIN",
   tagline: "Invest in the bright future of aging",
   description:
-    "A curated angel syndication platform developed by AgeTech Capital in collaboration with The AgeTech Collaborative™ by AARP. ATIN surfaces and syndicates investment opportunities in aging and longevity technology to a curated network of angel investors.",
+    "A curated angel syndication platform developed by AgeTech Capital in collaboration with The AgeTech Collaborative™ from AARP. ATIN surfaces and syndicates investment opportunities in aging and longevity technology to a curated network of angel investors.",
   email: "khang@agetechcapital.com",
   poweredBy: "AgeTech Capital",
   poweredByUrl: "https://agetechcapital.com/",
-  partner: "The AgeTech Collaborative™ by AARP",
+  partner: "The AgeTech Collaborative™ from AARP",
   partnerUrl: "https://agetechcollaborative.org/",
   linkedin: "https://www.linkedin.com/company/agetech-investor-network",
   portalUrl: "https://agetechcapital.vessel.co/login",
@@ -31,31 +31,27 @@ export const SECTORS = [
     slug: "financial-wellbeing",
     name: "Financial wellbeing",
     summary: "Estate, documents, protection, and money products designed for longer lives.",
-    image: "/images/still-folio.jpg",
   },
   {
     slug: "independent-living",
     name: "Independent and connected living",
     summary: "Smart home, assistive products, and tools that make aging in place feel effortless.",
-    image: "/images/still-sunroom.jpg",
   },
   {
     slug: "health-vitality",
     name: "Empowered health and vitality",
     summary: "Digital health, prevention, brain health, and tools that keep people stronger for longer.",
-    image: "/images/still-tablet.jpg",
   },
   {
     slug: "caregiving",
     name: "Caregiving 2.0",
     summary: "Workforce, intake, and family tools that take pressure off caregivers and operators.",
-    image: "/images/caregiving.jpg",
   },
 ] as const;
 
 export type SectorName = (typeof SECTORS)[number]["name"];
 export type Stage = "Seed" | "Later stage";
-export type DealStatus = "In portfolio" | "Recently featured";
+export type DealStatus = "In portfolio" | "Previously featured";
 
 export type Deal = {
   slug: string;
@@ -69,7 +65,11 @@ export type Deal = {
   exit?: boolean;
   closed?: string;
   summary: string;
-  image: string;
+  /** Official logo, sourced from the company's own site and stored in /public/logos. */
+  logo: string;
+  website: string;
+  /** Y Combinator batch, when the company is a YC company. Renders as "YC {batch}". */
+  ycBatch?: string;
 };
 
 export const DEALS: Deal[] = [
@@ -85,7 +85,8 @@ export const DEALS: Deal[] = [
     closed: "February 2025",
     summary:
       "Secure storage and sharing of wills, deeds, and medical records with family, caregivers, lawyers, and accountants. Built for adults 50+.",
-    image: "/images/still-folio.jpg",
+    logo: "/logos/prisidio.svg",
+    website: "https://www.prisidio.com/",
   },
   {
     slug: "trust-and-will",
@@ -99,7 +100,8 @@ export const DEALS: Deal[] = [
     closed: "February 2025",
     summary:
       "Legally valid wills, trusts, and end-of-life documents completed fully online, designed so more families actually finish the work.",
-    image: "/images/finance.jpg",
+    logo: "/logos/trust-and-will.svg",
+    website: "https://trustandwill.com/",
   },
   {
     slug: "linus-health",
@@ -113,7 +115,8 @@ export const DEALS: Deal[] = [
     closed: "September 2025",
     summary:
       "Validated digital assessments that identify mild cognitive impairment and early dementia, replacing paper tests such as MoCA.",
-    image: "/images/still-tablet.jpg",
+    logo: "/logos/linus-health.svg",
+    website: "https://linushealth.com/",
   },
   {
     slug: "1-true-health",
@@ -127,7 +130,8 @@ export const DEALS: Deal[] = [
     closed: "November 2025",
     summary:
       "An AI-enabled longevity platform spanning a personal health record, an avatar-based virtual care companion, and engagement tools for conditions such as dementia and cancer.",
-    image: "/images/health.jpg",
+    logo: "/logos/1-true-health.svg",
+    website: "https://1truehealth.com/",
   },
   {
     slug: "eldera",
@@ -141,7 +145,8 @@ export const DEALS: Deal[] = [
     closed: "2026",
     summary:
       "Connects volunteer adults 60+ with teenagers. A proprietary AI chaperone monitors every video session so the relationship can be both warm and safe.",
-    image: "/images/hero-living.jpg",
+    logo: "/logos/eldera.svg",
+    website: "https://www.eldera.ai/",
   },
   {
     slug: "care-daily",
@@ -155,7 +160,64 @@ export const DEALS: Deal[] = [
     closed: "May 2026",
     summary:
       "An operating system for senior care, commercially live and embedded in MatrixCare, with reach across senior living communities and home health.",
-    image: "/images/still-sunroom.jpg",
+    logo: "/logos/care-daily.svg",
+    website: "https://www.caredaily.ai/",
+  },
+  {
+    slug: "neursantys",
+    name: "Neursantys",
+    tagline: "Pioneering non-invasive bioelectronic treatments, with an initial focus on age-related balance decline.",
+    sector: "Empowered health and vitality",
+    stage: "Seed",
+    location: "United States",
+    status: "Previously featured",
+    featured: false,
+    summary:
+      "Neursantys is pioneering the discovery and delivery of bioelectronic treatments using non-invasive devices to target neuromotor conditions that have limited treatment options.",
+    logo: "/logos/neursantys.svg",
+    website: "https://neursantys.com/",
+  },
+  {
+    slug: "nudj-health",
+    name: "Nudj Health",
+    tagline: "The clinical operating system for whole person care.",
+    sector: "Empowered health and vitality",
+    stage: "Seed",
+    location: "United States",
+    status: "Previously featured",
+    featured: false,
+    summary:
+      "Nudj delivers whole person care for polychronic patients that health systems, employers, and payers can measure, running evidence-based treatment and team-based care as one clinical model.",
+    logo: "/logos/nudj-health.svg",
+    website: "https://nudjhealth.com/",
+  },
+  {
+    slug: "profile-health",
+    name: "Profile Health",
+    tagline: "Genetic intelligence software for longevity and preventive care clinics.",
+    sector: "Empowered health and vitality",
+    stage: "Seed",
+    location: "United States",
+    status: "Previously featured",
+    featured: false,
+    summary:
+      "Profile Health combines whole genome sequencing with a patient's labs, records, and goals so longevity and preventive care clinics can personalize care.",
+    logo: "/logos/profile-health.svg",
+    website: "https://www.profilehealth.com/",
+  },
+  {
+    slug: "cipra-ai",
+    name: "CIPRA.ai",
+    tagline: "AI-powered chronic care management for providers, health plans, and ACOs.",
+    sector: "Empowered health and vitality",
+    stage: "Seed",
+    location: "United States",
+    status: "Previously featured",
+    featured: false,
+    summary:
+      "AI-powered remote patient monitoring, chronic care management, and value-based care programs, with patient-specific digital twins and AI health agents backed by a licensed clinical team.",
+    logo: "/logos/cipra-ai.svg",
+    website: "https://www.cipra.ai/",
   },
   {
     slug: "captify",
@@ -164,11 +226,12 @@ export const DEALS: Deal[] = [
     sector: "Independent and connected living",
     stage: "Seed",
     location: "United States",
-    status: "Recently featured",
+    status: "Previously featured",
     featured: false,
     summary:
       "Wearable captioning glasses designed for clinics and daily life, so hearing loss does not cut people out of conversation.",
-    image: "/images/still-glasses.jpg",
+    logo: "/logos/captify.svg",
+    website: "https://captify.glass/",
   },
   {
     slug: "eversafe",
@@ -177,11 +240,12 @@ export const DEALS: Deal[] = [
     sector: "Financial wellbeing",
     stage: "Seed",
     location: "United States",
-    status: "Recently featured",
+    status: "Previously featured",
     featured: false,
     summary:
       "Cross-institutional monitoring that flags unusual activity for older adults and the people who help them, with a companion product for case work.",
-    image: "/images/finance.jpg",
+    logo: "/logos/eversafe.svg",
+    website: "https://www.eversafe.com/",
   },
   {
     slug: "managinglife",
@@ -190,11 +254,40 @@ export const DEALS: Deal[] = [
     sector: "Empowered health and vitality",
     stage: "Seed",
     location: "Canada",
-    status: "Recently featured",
+    status: "Previously featured",
     featured: false,
     summary:
       "A digital program and AI companion for chronic pain, sold to disability insurers, health systems, and workers compensation carriers.",
-    image: "/images/health.jpg",
+    logo: "/logos/managinglife.svg",
+    website: "https://managinglife.com/",
+  },
+  {
+    slug: "oscillo-biosciences",
+    name: "Oscillo Biosciences",
+    tagline: "Music-based neurotherapies for neurodegenerative disease.",
+    sector: "Empowered health and vitality",
+    stage: "Seed",
+    location: "United States",
+    status: "Previously featured",
+    featured: false,
+    summary:
+      "Oscillo Biosciences is pioneering music-based neurotherapies for neurodegenerative diseases, backed by NIH-funded research.",
+    logo: "/logos/oscillo-biosciences.svg",
+    website: "https://www.oscillobiosciences.com/",
+  },
+  {
+    slug: "curveassure",
+    name: "CurveAssure",
+    tagline: "At-home spinal assessments with a non-invasive, data-driven system.",
+    sector: "Empowered health and vitality",
+    stage: "Seed",
+    location: "United States",
+    status: "Previously featured",
+    featured: false,
+    summary:
+      "A non-invasive system in development for long-term dynamic biomechanical evaluation of the spine, giving clinicians and patients a new level of treatment insight.",
+    logo: "/logos/curveassure.svg",
+    website: "https://www.curveassure.com/",
   },
   {
     slug: "june-health",
@@ -203,11 +296,12 @@ export const DEALS: Deal[] = [
     sector: "Empowered health and vitality",
     stage: "Seed",
     location: "Canada",
-    status: "Recently featured",
+    status: "Previously featured",
     featured: false,
     summary:
       "Multidisciplinary clinical care plus AI navigation for midlife women's health, led by CEO Lori Casselman.",
-    image: "/images/health.jpg",
+    logo: "/logos/june-health.svg",
+    website: "https://www.junehealth.care/",
   },
   {
     slug: "jona-health",
@@ -216,11 +310,12 @@ export const DEALS: Deal[] = [
     sector: "Empowered health and vitality",
     stage: "Seed",
     location: "United States",
-    status: "Recently featured",
+    status: "Previously featured",
     featured: false,
     summary:
       "Stool testing, strain-level sequencing, and an AI match against published research, sold through cash-pay providers. Founded by Leo Grady, PhD.",
-    image: "/images/still-tablet.jpg",
+    logo: "/logos/jona-health.svg",
+    website: "https://jona.health/",
   },
   {
     slug: "alita-health",
@@ -229,11 +324,55 @@ export const DEALS: Deal[] = [
     sector: "Caregiving 2.0",
     stage: "Seed",
     location: "Charleston, SC",
-    status: "Recently featured",
+    status: "Previously featured",
     featured: false,
     summary:
       "Omnichannel agents for web, SMS, voice, and social, with lead scoring and a central command console for senior-care operators. Co-founded by Matt Rosa.",
-    image: "/images/caregiving.jpg",
+    logo: "/logos/alita-health.svg",
+    website: "https://alitahealth.ai/",
+  },
+  {
+    slug: "kinesix-xr",
+    name: "Kinesix XR",
+    tagline: "Virtual reality that boosts the recovery process of patients in neurorehabilitation.",
+    sector: "Empowered health and vitality",
+    stage: "Seed",
+    location: "Canada",
+    status: "Previously featured",
+    featured: false,
+    summary:
+      "Kinesix helps boost the recovery process of patients through virtual reality in neurorehabilitation, in an enriched environment that accelerates motor learning.",
+    logo: "/logos/kinesix-xr.svg",
+    website: "https://www.kinesixvr.com/",
+  },
+  {
+    slug: "amical",
+    name: "Amical",
+    tagline: "An AI companion in a classic phone for seniors and people with cognitive disorders.",
+    sector: "Independent and connected living",
+    stage: "Seed",
+    location: "Québec City",
+    status: "Previously featured",
+    featured: false,
+    summary:
+      "Amical is an AI companion in a classic phone for seniors and people with cognitive disorders, with 24/7 support for families and residences.",
+    logo: "/logos/amical.svg",
+    website: "https://amical-ai.com/",
+  },
+  {
+    slug: "ascenix",
+    name: "Ascenix",
+    tagline: "One interface for running a senior home.",
+    sector: "Caregiving 2.0",
+    stage: "Seed",
+    location: "Toronto, ON",
+    status: "Previously featured",
+    featured: false,
+    summary:
+      "Ascenix takes the hand work off senior home staff, from incident follow-up to reimbursement, in one interface on top of the EHR already in use, with each workflow built around the home's own policy.",
+    logo: "/logos/ascenix.svg",
+    website: "https://ascenix.co/",
+    ycBatch: "F26",
   },
 ];
 
@@ -260,50 +399,113 @@ export const COMMITTEE_LENSES = [
   },
 ] as const;
 
-export const COMMITTEE = [
+export type CommitteeMember = {
+  name: string;
+  lens: string;
+  role: string;
+  bio: string;
+  /** Headshot in /public/committee. Null shows the initials placeholder. */
+  photo: string | null;
+  linkedin: string | null;
+  org: { name: string; logo: string; url: string };
+};
+
+// Headshots and LinkedIn URLs match the selection-committee section of
+// agetechcapital.com; titles cross-checked against each member's LinkedIn
+// profile (December 2026).
+export const COMMITTEE: CommitteeMember[] = [
   {
     name: "Sarah Thomas",
     lens: "Design",
-    role: "Partner and Venture Partner, AgeTech Capital. VP, The AgeTech Collaborative by AARP.",
-    bio: "More than 20 years advising on age-inclusive design, innovation, and strategy. Advisor to Techstars, EIR programs, and Aging2.0.",
+    role: "Venture Partner, AgeTech Capital. CEO, MezTal and Delight by Design.",
+    bio: "More than 20 years advising on age-inclusive design, innovation, and strategy. Occupational therapist by training. Advisor to Techstars, EIR programs, and Aging2.0.",
+    photo: "/committee/sarah-thomas.svg",
+    linkedin: "https://www.linkedin.com/in/sarahthomasinnovation/",
+    org: {
+      name: "AgeTech Capital",
+      logo: "/committee/orgs/agetech-capital.svg",
+      url: "https://agetechcapital.com/",
+    },
   },
   {
     name: "Amelia Hay",
     lens: "Ecosystem",
-    role: "VP of Startup Programming & Investments, The AgeTech Collaborative by AARP / AARP Innovation Labs.",
-    bio: "Leads accelerator programs and AARP's startup investments. More than 20 years at AARP, Verizon, and MCI.",
+    role: "VP, AgeTech Collaborative™ from AARP. VP, Startup Programming & Investments, AARP Innovation Labs.",
+    bio: "Leads the Collaborative, its accelerator programs, and AARP's startup investments. More than 20 years at AARP, Verizon, and MCI.",
+    photo: "/committee/amelia-hay.svg",
+    linkedin: "https://www.linkedin.com/in/amelia-hay-4122874/",
+    org: {
+      name: "AgeTech Collaborative™ from AARP",
+      logo: "/committee/orgs/agetech-collaborative.svg",
+      url: "https://agetechcollaborative.org/",
+    },
   },
   {
     name: "John Sieb",
     lens: "Payer",
-    role: "Current President & COO, Long-Term Care, Prudential.",
+    role: "President & COO, Long-Term Care, Prudential.",
     bio: "38 years in Fortune 50 senior leadership, with a payer's view of what actually gets reimbursed.",
+    photo: "/committee/john-sieb.svg",
+    linkedin: "https://www.linkedin.com/in/john-sieb-0a124815/",
+    org: {
+      name: "Prudential",
+      logo: "/committee/orgs/prudential.svg",
+      url: "https://www.prudential.com/",
+    },
   },
   {
     name: "Doug Leidig",
     lens: "Operator",
     role: "President & CEO, Asbury Communities.",
-    bio: "Leads one of the largest U.S. nonprofit senior living organizations, with more than 30 years in aging services. Washington, DC.",
+    bio: "Leads one of the largest U.S. nonprofit senior living organizations, with more than 30 years in aging services. Washington, DC area.",
+    photo: "/committee/doug-leidig.svg",
+    linkedin: "https://www.linkedin.com/in/doug-leidig/",
+    org: {
+      name: "Asbury Communities",
+      logo: "/committee/orgs/asbury.svg",
+      url: "https://www.asbury.org/",
+    },
   },
   {
     name: "Ivan Yuen",
     lens: "Founder",
-    role: "Serial entrepreneur and angel investor.",
-    bio: "Founded and scaled ventures to exit, most recently Wattpad. Toronto.",
+    role: "Co-founder, Wattpad. Founder, Elder Ventures.",
+    bio: "Co-founded and scaled Wattpad through its acquisition by Naver. Now an angel investor. Toronto.",
+    photo: "/committee/ivan-yuen.svg",
+    linkedin: "https://www.linkedin.com/in/ivanyuen/",
+    org: {
+      name: "Wattpad",
+      logo: "/committee/orgs/wattpad.svg",
+      url: "https://www.wattpad.com/",
+    },
   },
   {
     name: "Sheng Li, PhD",
     lens: "User",
     role: "Behavioral Economist, Google.",
-    bio: "Behavioral science and data-driven product strategy. New York.",
+    bio: "Behavioral science and data-driven product strategy. PhD in economics, UC Berkeley. New York.",
+    photo: "/committee/sheng-li.svg",
+    linkedin: "https://www.linkedin.com/in/sheng-li-27a36360/",
+    org: {
+      name: "Google",
+      logo: "/committee/orgs/google.svg",
+      url: "https://about.google/",
+    },
   },
   {
     name: "AgeTech Capital",
     lens: "Investor",
     role: "Institutional seat on the committee.",
     bio: "The AgeTech Capital team holds the investor lens and runs the filter before companies reach the committee.",
+    photo: null,
+    linkedin: "https://www.linkedin.com/company/agetech-capital/",
+    org: {
+      name: "AgeTech Capital",
+      logo: "/committee/orgs/agetech-capital.svg",
+      url: "https://agetechcapital.com/",
+    },
   },
-] as const;
+];
 
 export const PARTNERS = [
   {
@@ -324,7 +526,7 @@ export const PARTNERS = [
   {
     name: "Sarah Thomas",
     title: "Partner and Venture Partner",
-    bio: "Age-inclusive design and strategy. Also sits on the Expert Selection Committee and holds a VP role at The AgeTech Collaborative by AARP.",
+    bio: "Age-inclusive design and strategy. Also sits on the Expert Selection Committee.",
   },
 ] as const;
 
@@ -377,7 +579,7 @@ export const ANGEL_BENEFITS = [
 export const SOURCING = [
   {
     title: "Ecosystem collaboration",
-    text: "The AgeTech Collaborative™ by AARP, ATIN's primary ecosystem sourcing channel.",
+    text: "The AgeTech Collaborative™ from AARP, ATIN's primary ecosystem sourcing channel.",
   },
   {
     title: "Partner networks",
@@ -405,7 +607,7 @@ export const FAQS = [
   {
     id: "what-is-atin",
     q: "What is the AgeTech Investor Network?",
-    a: "ATIN is a curated angel syndication platform developed by AgeTech Capital in collaboration with The AgeTech Collaborative™ by AARP. It connects accredited angel investors to pre-vetted deal flow in aging and longevity technology, primarily seed stage with select later-stage opportunities, and consolidates angel commitments through SPVs.",
+    a: "ATIN is a curated angel syndication platform developed by AgeTech Capital in collaboration with The AgeTech Collaborative™ from AARP. It connects accredited angel investors to pre-vetted deal flow in aging and longevity technology, primarily seed stage with select later-stage opportunities, and consolidates angel commitments through SPVs.",
     tags: ["overview", "investors", "startups"],
   },
   {
@@ -447,7 +649,7 @@ export const FAQS = [
   {
     id: "open-startups",
     q: "Is this open to all startups?",
-    a: "ATIN sources from six channels, including The AgeTech Collaborative by AARP, partner networks, the Selection Committee, events, inbound applications, and referrals. The bar is sector fit, stage, and a company the committee is willing to put in front of the network.",
+    a: "ATIN sources from six channels, including The AgeTech Collaborative from AARP, partner networks, the Selection Committee, events, inbound applications, and referrals. The bar is sector fit, stage, and a company the committee is willing to put in front of the network.",
     tags: ["startups"],
   },
   {

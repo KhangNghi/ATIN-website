@@ -5,8 +5,14 @@ import { SiteShell } from "@/components/layout/site-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EVENTS, SITE } from "@/lib/content";
+import { pageHead, pageTitle } from "@/lib/seo";
 
-export const Route = createFileRoute("/events")({ component: EventsPage });
+export const Route = createFileRoute("/events")({
+  head: () => pageHead({
+    title: pageTitle("Events"),
+    description: "Meet the Founder sessions and member briefings from the AgeTech Investor Network.",
+  }),
+  component: EventsPage });
 
 function EventsPage() {
   return (
@@ -20,8 +26,7 @@ function EventsPage() {
           </>
         }
         lede="Each commitment window includes a live founder Q&A. Recordings go to signed members. Dates are shared with members."
-        image="/images/diligence.jpg"
-        imageAlt="Investment materials on a table"
+        panel="A live founder Q&A in every commitment window."
       />
       <section className="page-x mx-auto max-w-page py-16 sm:py-20">
         <ol>

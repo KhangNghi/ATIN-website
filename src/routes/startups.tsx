@@ -6,8 +6,14 @@ import { PageHero } from "@/components/layout/page-hero";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Button } from "@/components/ui/button";
 import { SITE, SOURCING, STARTUP_STEPS } from "@/lib/content";
+import { pageHead, pageTitle } from "@/lib/seo";
 
-export const Route = createFileRoute("/startups")({ component: StartupsPage });
+export const Route = createFileRoute("/startups")({
+  head: () => pageHead({
+    title: pageTitle("For startups"),
+    description: "How AgeTech founders apply to ATIN, how selection works, and what happens after the Expert Selection Committee.",
+  }),
+  component: StartupsPage });
 
 const BENEFITS = [
   {
@@ -36,8 +42,7 @@ function StartupsPage() {
           </>
         }
         lede="ATIN is seed-first, with select later-stage opportunities, across the United States and Canada. There are no fees for startups."
-        image="/images/still-sunroom.jpg"
-        imageAlt="A quiet sunroom designed for independent living"
+        panel="No fees for startups. One line on the cap table."
         actions={
           <>
             <Button asChild size="lg">
@@ -113,7 +118,7 @@ function StartupsPage() {
               accredited investors. ATIN does not allocate on their behalf.
             </p>
             <p className="mt-4 leading-relaxed text-moss">
-              The AgeTech Collaborative™ by AARP is a primary sourcing channel.
+              The AgeTech Collaborative™ from AARP is a primary sourcing channel.
               It is not the only one. Partner networks, the committee, events,
               inbound applications, and referrals all feed the same filter.
             </p>

@@ -9,8 +9,14 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { FAQS } from "@/lib/content";
+import { pageHead, pageTitle } from "@/lib/seo";
 
-export const Route = createFileRoute("/faq")({ component: FaqPage });
+export const Route = createFileRoute("/faq")({
+  head: () => pageHead({
+    title: pageTitle("FAQ"),
+    description: "Answers on fees, accreditation, geography, SPVs, and how ATIN selects companies.",
+  }),
+  component: FaqPage });
 
 function FaqPage() {
   const hash = useRouterState({ select: (s) => s.location.hash });
