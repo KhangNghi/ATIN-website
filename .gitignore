@@ -30,3 +30,6 @@ artifacts/
 # Sandbox lockfiles that aren't npm
 .node_modules.lock
 .project_id
+
+# Materialized from scripts/assets/og.jpg.b64 at dev/build time
+public/og.jpg
