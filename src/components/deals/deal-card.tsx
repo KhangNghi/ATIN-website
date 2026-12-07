@@ -23,20 +23,21 @@ export function DealCard({
 
   if (featured) {
     return (
-      <article className="relative">
-        <Link
-          to="/opportunities/$slug"
-          params={{ slug: deal.slug }}
-          className="group relative block overflow-hidden"
-        >
-          <img
-            src={deal.image}
-            alt=""
-            className="aspect-[16/9] w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] sm:aspect-[2.2/1]"
-          />
-        </Link>
-        <div className="page-x relative mx-auto max-w-page -mt-16 sm:-mt-24">
-          <div className="max-w-xl bg-paper p-6 shadow-border sm:p-8">
+      <article className="page-x mx-auto max-w-page">
+        <div className="grid overflow-hidden rounded-3xl border border-linen bg-paper lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+          <Link
+            to="/opportunities/$slug"
+            params={{ slug: deal.slug }}
+            className="group flex min-h-56 items-center justify-center bg-cream p-10 sm:min-h-72"
+            aria-label={`${deal.name} details`}
+          >
+            <img
+              src={deal.logo}
+              alt={`${deal.name} logo`}
+              className="brand-mark max-h-16 w-auto max-w-[70%] object-contain transition-transform duration-500 group-hover:scale-[1.04] sm:max-h-20"
+            />
+          </Link>
+          <div className="p-6 sm:p-10">
             <div className="flex items-start justify-between gap-3">
               <div className="flex flex-wrap gap-2">
                 <Badge variant="sage">{deal.sector}</Badge>
@@ -47,16 +48,15 @@ export function DealCard({
             <Link
               to="/opportunities/$slug"
               params={{ slug: deal.slug }}
-              className="mt-5 block no-underline"
+              className="mt-4 block no-underline"
             >
-              <DealLogo deal={deal} className="h-14 w-44 justify-start px-0 shadow-none" imgClassName="max-h-9" />
-              <h3 className="font-display text-title mt-4 text-ink">{deal.name}</h3>
+              <h3 className="font-display text-title text-ink">{deal.name}</h3>
               <p className="mt-2 text-moss">{deal.tagline}</p>
             </Link>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
               {deal.summary}
             </p>
-            <p className="mt-8 flex items-center justify-between text-xs text-moss">
+            <p className="mt-8 flex items-center justify-between border-t border-linen pt-4 text-xs text-moss">
               <span>{deal.location}</span>
               <span>{deal.closed ?? deal.status}</span>
             </p>
@@ -68,27 +68,28 @@ export function DealCard({
 
   if (compact) {
     return (
-      <article className="group">
+      <article className="group flex flex-col overflow-hidden rounded-2xl border border-linen bg-paper">
         <Link
           to="/opportunities/$slug"
           params={{ slug: deal.slug }}
-          className="relative block overflow-hidden"
+          className="flex aspect-[16/9] items-center justify-center bg-cream px-8"
+          aria-label={`${deal.name} details`}
         >
           <img
-            src={deal.image}
-            alt=""
-            className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+            src={deal.logo}
+            alt={`${deal.name} logo`}
+            loading="lazy"
+            className="brand-mark max-h-11 w-auto max-w-[75%] object-contain transition-transform duration-500 group-hover:scale-[1.04]"
           />
-          <DealLogo deal={deal} className="absolute bottom-3 left-3 h-12 w-40" imgClassName="max-h-7" />
         </Link>
-        <div className="pt-5 pr-2">
-          <p className="text-micro text-moss">{deal.sector}</p>
+        <div className="p-6">
+          <p className="text-micro text-sage">{deal.sector}</p>
           <Link
             to="/opportunities/$slug"
             params={{ slug: deal.slug }}
             className="mt-2 block no-underline"
           >
-            <h3 className="font-display text-2xl text-ink">{deal.name}</h3>
+            <h3 className="font-display text-xl text-ink">{deal.name}</h3>
             <p className="mt-2 text-sm leading-relaxed text-moss">{deal.tagline}</p>
           </Link>
         </div>
