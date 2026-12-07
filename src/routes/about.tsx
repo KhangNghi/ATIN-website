@@ -6,8 +6,14 @@ import { PageHero } from "@/components/layout/page-hero";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Button } from "@/components/ui/button";
 import { PARTNERS, SITE } from "@/lib/content";
+import { pageHead, pageTitle } from "@/lib/seo";
 
-export const Route = createFileRoute("/about")({ component: AboutPage });
+export const Route = createFileRoute("/about")({
+  head: () => pageHead({
+    title: pageTitle("About"),
+    description: "ATIN is developed by AgeTech Capital in collaboration with the AgeTech Collaborative™ from AARP.",
+  }),
+  component: AboutPage });
 
 function AboutPage() {
   return (

@@ -17,7 +17,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "A curated angel syndication platform developed by AgeTech Capital in collaboration with The AgeTech Collaborative by AARP.",
+          "A curated angel syndication platform developed by AgeTech Capital in collaboration with The AgeTech Collaborative from AARP.",
       },
       { name: "theme-color", content: "#121a18" },
     ],
