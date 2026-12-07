@@ -31,31 +31,27 @@ export const SECTORS = [
     slug: "financial-wellbeing",
     name: "Financial wellbeing",
     summary: "Estate, documents, protection, and money products designed for longer lives.",
-    image: "/images/still-folio.jpg",
   },
   {
     slug: "independent-living",
     name: "Independent and connected living",
     summary: "Smart home, assistive products, and tools that make aging in place feel effortless.",
-    image: "/images/still-sunroom.jpg",
   },
   {
     slug: "health-vitality",
     name: "Empowered health and vitality",
     summary: "Digital health, prevention, brain health, and tools that keep people stronger for longer.",
-    image: "/images/still-tablet.jpg",
   },
   {
     slug: "caregiving",
     name: "Caregiving 2.0",
     summary: "Workforce, intake, and family tools that take pressure off caregivers and operators.",
-    image: "/images/caregiving.jpg",
   },
 ] as const;
 
 export type SectorName = (typeof SECTORS)[number]["name"];
 export type Stage = "Seed" | "Later stage";
-export type DealStatus = "In portfolio" | "Recently featured";
+export type DealStatus = "In portfolio" | "Previously featured";
 
 export type Deal = {
   slug: string;
@@ -69,10 +65,11 @@ export type Deal = {
   exit?: boolean;
   closed?: string;
   summary: string;
-  image: string;
   /** Official logo, sourced from the company's own site and stored in /public/logos. */
   logo: string;
   website: string;
+  /** Y Combinator batch, when the company is a YC company. Renders as "YC {batch}". */
+  ycBatch?: string;
 };
 
 export const DEALS: Deal[] = [
@@ -88,7 +85,6 @@ export const DEALS: Deal[] = [
     closed: "February 2025",
     summary:
       "Secure storage and sharing of wills, deeds, and medical records with family, caregivers, lawyers, and accountants. Built for adults 50+.",
-    image: "/images/still-folio.jpg",
     logo: "/logos/prisidio.svg",
     website: "https://www.prisidio.com/",
   },
@@ -104,7 +100,6 @@ export const DEALS: Deal[] = [
     closed: "February 2025",
     summary:
       "Legally valid wills, trusts, and end-of-life documents completed fully online, designed so more families actually finish the work.",
-    image: "/images/finance.jpg",
     logo: "/logos/trust-and-will.svg",
     website: "https://trustandwill.com/",
   },
@@ -120,7 +115,6 @@ export const DEALS: Deal[] = [
     closed: "September 2025",
     summary:
       "Validated digital assessments that identify mild cognitive impairment and early dementia, replacing paper tests such as MoCA.",
-    image: "/images/still-tablet.jpg",
     logo: "/logos/linus-health.svg",
     website: "https://linushealth.com/",
   },
@@ -136,7 +130,6 @@ export const DEALS: Deal[] = [
     closed: "November 2025",
     summary:
       "An AI-enabled longevity platform spanning a personal health record, an avatar-based virtual care companion, and engagement tools for conditions such as dementia and cancer.",
-    image: "/images/health.jpg",
     logo: "/logos/1-true-health.svg",
     website: "https://1truehealth.com/",
   },
@@ -152,7 +145,6 @@ export const DEALS: Deal[] = [
     closed: "2026",
     summary:
       "Connects volunteer adults 60+ with teenagers. A proprietary AI chaperone monitors every video session so the relationship can be both warm and safe.",
-    image: "/images/hero-living.jpg",
     logo: "/logos/eldera.svg",
     website: "https://www.eldera.ai/",
   },
@@ -168,9 +160,64 @@ export const DEALS: Deal[] = [
     closed: "May 2026",
     summary:
       "An operating system for senior care, commercially live and embedded in MatrixCare, with reach across senior living communities and home health.",
-    image: "/images/still-sunroom.jpg",
     logo: "/logos/care-daily.svg",
     website: "https://www.caredaily.ai/",
+  },
+  {
+    slug: "neursantys",
+    name: "Neursantys",
+    tagline: "Pioneering non-invasive bioelectronic treatments, with an initial focus on age-related balance decline.",
+    sector: "Empowered health and vitality",
+    stage: "Seed",
+    location: "United States",
+    status: "Previously featured",
+    featured: false,
+    summary:
+      "Neursantys is pioneering the discovery and delivery of bioelectronic treatments using non-invasive devices to target neuromotor conditions that have limited treatment options.",
+    logo: "/logos/neursantys.svg",
+    website: "https://neursantys.com/",
+  },
+  {
+    slug: "nudj-health",
+    name: "Nudj Health",
+    tagline: "The clinical operating system for whole person care.",
+    sector: "Empowered health and vitality",
+    stage: "Seed",
+    location: "United States",
+    status: "Previously featured",
+    featured: false,
+    summary:
+      "Nudj delivers whole person care for polychronic patients that health systems, employers, and payers can measure, running evidence-based treatment and team-based care as one clinical model.",
+    logo: "/logos/nudj-health.svg",
+    website: "https://nudjhealth.com/",
+  },
+  {
+    slug: "profile-health",
+    name: "Profile Health",
+    tagline: "Genetic intelligence software for longevity and preventive care clinics.",
+    sector: "Empowered health and vitality",
+    stage: "Seed",
+    location: "United States",
+    status: "Previously featured",
+    featured: false,
+    summary:
+      "Profile Health combines whole genome sequencing with a patient's labs, records, and goals so longevity and preventive care clinics can personalize care.",
+    logo: "/logos/profile-health.svg",
+    website: "https://www.profilehealth.com/",
+  },
+  {
+    slug: "cipra-ai",
+    name: "CIPRA.ai",
+    tagline: "AI-powered chronic care management for providers, health plans, and ACOs.",
+    sector: "Empowered health and vitality",
+    stage: "Seed",
+    location: "United States",
+    status: "Previously featured",
+    featured: false,
+    summary:
+      "AI-powered remote patient monitoring, chronic care management, and value-based care programs, with patient-specific digital twins and AI health agents backed by a licensed clinical team.",
+    logo: "/logos/cipra-ai.svg",
+    website: "https://www.cipra.ai/",
   },
   {
     slug: "captify",
@@ -179,11 +226,10 @@ export const DEALS: Deal[] = [
     sector: "Independent and connected living",
     stage: "Seed",
     location: "United States",
-    status: "Recently featured",
+    status: "Previously featured",
     featured: false,
     summary:
       "Wearable captioning glasses designed for clinics and daily life, so hearing loss does not cut people out of conversation.",
-    image: "/images/still-glasses.jpg",
     logo: "/logos/captify.svg",
     website: "https://captify.glass/",
   },
@@ -194,11 +240,10 @@ export const DEALS: Deal[] = [
     sector: "Financial wellbeing",
     stage: "Seed",
     location: "United States",
-    status: "Recently featured",
+    status: "Previously featured",
     featured: false,
     summary:
       "Cross-institutional monitoring that flags unusual activity for older adults and the people who help them, with a companion product for case work.",
-    image: "/images/finance.jpg",
     logo: "/logos/eversafe.svg",
     website: "https://www.eversafe.com/",
   },
@@ -209,13 +254,40 @@ export const DEALS: Deal[] = [
     sector: "Empowered health and vitality",
     stage: "Seed",
     location: "Canada",
-    status: "Recently featured",
+    status: "Previously featured",
     featured: false,
     summary:
       "A digital program and AI companion for chronic pain, sold to disability insurers, health systems, and workers compensation carriers.",
-    image: "/images/health.jpg",
     logo: "/logos/managinglife.svg",
     website: "https://managinglife.com/",
+  },
+  {
+    slug: "oscillo-biosciences",
+    name: "Oscillo Biosciences",
+    tagline: "Music-based neurotherapies for neurodegenerative disease.",
+    sector: "Empowered health and vitality",
+    stage: "Seed",
+    location: "United States",
+    status: "Previously featured",
+    featured: false,
+    summary:
+      "Oscillo Biosciences is pioneering music-based neurotherapies for neurodegenerative diseases, backed by NIH-funded research.",
+    logo: "/logos/oscillo-biosciences.svg",
+    website: "https://www.oscillobiosciences.com/",
+  },
+  {
+    slug: "curveassure",
+    name: "CurveAssure",
+    tagline: "At-home spinal assessments with a non-invasive, data-driven system.",
+    sector: "Empowered health and vitality",
+    stage: "Seed",
+    location: "United States",
+    status: "Previously featured",
+    featured: false,
+    summary:
+      "A non-invasive system in development for long-term dynamic biomechanical evaluation of the spine, giving clinicians and patients a new level of treatment insight.",
+    logo: "/logos/curveassure.svg",
+    website: "https://www.curveassure.com/",
   },
   {
     slug: "june-health",
@@ -224,11 +296,10 @@ export const DEALS: Deal[] = [
     sector: "Empowered health and vitality",
     stage: "Seed",
     location: "Canada",
-    status: "Recently featured",
+    status: "Previously featured",
     featured: false,
     summary:
       "Multidisciplinary clinical care plus AI navigation for midlife women's health, led by CEO Lori Casselman.",
-    image: "/images/health.jpg",
     logo: "/logos/june-health.svg",
     website: "https://www.junehealth.care/",
   },
@@ -239,11 +310,10 @@ export const DEALS: Deal[] = [
     sector: "Empowered health and vitality",
     stage: "Seed",
     location: "United States",
-    status: "Recently featured",
+    status: "Previously featured",
     featured: false,
     summary:
       "Stool testing, strain-level sequencing, and an AI match against published research, sold through cash-pay providers. Founded by Leo Grady, PhD.",
-    image: "/images/still-tablet.jpg",
     logo: "/logos/jona-health.svg",
     website: "https://jona.health/",
   },
@@ -254,13 +324,55 @@ export const DEALS: Deal[] = [
     sector: "Caregiving 2.0",
     stage: "Seed",
     location: "Charleston, SC",
-    status: "Recently featured",
+    status: "Previously featured",
     featured: false,
     summary:
       "Omnichannel agents for web, SMS, voice, and social, with lead scoring and a central command console for senior-care operators. Co-founded by Matt Rosa.",
-    image: "/images/caregiving.jpg",
     logo: "/logos/alita-health.svg",
     website: "https://alitahealth.ai/",
+  },
+  {
+    slug: "kinesix-xr",
+    name: "Kinesix XR",
+    tagline: "Virtual reality that boosts the recovery process of patients in neurorehabilitation.",
+    sector: "Empowered health and vitality",
+    stage: "Seed",
+    location: "Canada",
+    status: "Previously featured",
+    featured: false,
+    summary:
+      "Kinesix helps boost the recovery process of patients through virtual reality in neurorehabilitation, in an enriched environment that accelerates motor learning.",
+    logo: "/logos/kinesix-xr.svg",
+    website: "https://www.kinesixvr.com/",
+  },
+  {
+    slug: "amical",
+    name: "Amical",
+    tagline: "An AI companion in a classic phone for seniors and people with cognitive disorders.",
+    sector: "Independent and connected living",
+    stage: "Seed",
+    location: "Québec City",
+    status: "Previously featured",
+    featured: false,
+    summary:
+      "Amical is an AI companion in a classic phone for seniors and people with cognitive disorders, with 24/7 support for families and residences.",
+    logo: "/logos/amical.svg",
+    website: "https://amical-ai.com/",
+  },
+  {
+    slug: "ascenix",
+    name: "Ascenix",
+    tagline: "One interface for running a senior home.",
+    sector: "Caregiving 2.0",
+    stage: "Seed",
+    location: "Toronto, ON",
+    status: "Previously featured",
+    featured: false,
+    summary:
+      "Ascenix takes the hand work off senior home staff, from incident follow-up to reimbursement, in one interface on top of the EHR already in use, with each workflow built around the home's own policy.",
+    logo: "/logos/ascenix.svg",
+    website: "https://ascenix.co/",
+    ycBatch: "F26",
   },
 ];
 
