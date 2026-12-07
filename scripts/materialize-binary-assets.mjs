@@ -14,7 +14,10 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const srcDir = join(root, "scripts/assets");
-const targets = { "og.jpg.b64": "public/og.jpg" };
+const targets = {
+  "og.jpg.b64": "public/og.jpg",
+  "apple-touch-icon.png.b64": "public/apple-touch-icon.png",
+};
 
 for (const file of readdirSync(srcDir)) {
   const target = targets[file];
