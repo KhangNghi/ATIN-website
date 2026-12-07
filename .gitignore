@@ -33,3 +33,6 @@ artifacts/
 
 # Materialized from scripts/assets/og.jpg.b64 at dev/build time
 public/og.jpg
+
+# Materialized from scripts/assets/apple-touch-icon.png.b64
+public/apple-touch-icon.png

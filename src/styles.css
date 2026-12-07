@@ -1,52 +1,69 @@
-@import url("https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/*
+ * Brand system shared with AgeTech Capital (agetechcapital.com rebuild, Dec 2026):
+ * Poppins, ink navy, and typography/layout rhythm. AgeTech Capital uses sun
+ * yellow as its accent; ATIN uses the green from its own logo arrow instead
+ * (sampled from the official lockup, most-common pixel #255755).
+ * --color-sun is that official green. --color-sun-light (#4cb3af) is the same
+ * hue, lightened so it passes WCAG AA on navy. Sage is aligned to the same
+ * official green. Old token names are kept: paper/cream/linen are light
+ * surfaces, moss/stone are muted text, mist is light text on dark.
+ */
 @theme {
-  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Newsreader", "Times New Roman", ui-serif, Georgia, serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  --color-paper: #f3efe6;
-  --color-cream: #f8f4ec;
-  --color-ink: #121a18;
-  --color-ink-soft: #1a2421;
-  --color-sage: #1e4a43;
-  --color-sage-deep: #163832;
-  --color-mist: #c5d0cb;
-  --color-stone: #7a756b;
-  --color-moss: #4f5854;
-  --color-linen: #e7e1d4;
+  --color-paper: #ffffff;
+  --color-cream: #f5f4ef;
+  --color-ink: #0b1724;
+  --color-ink-soft: #13263a;
+  --color-sage: #255755;
+  --color-sage-deep: #1c4543;
+  --color-mist: #c9d4d6;
+  --color-stone: #6b7480;
+  --color-moss: #55606c;
+  --color-linen: #e4e2da;
+  --color-sun: #255755;
+  --color-sun-soft: #1c4543;
+  --color-sun-dark: #1c4543;
+  --color-sun-light: #4cb3af;
+  --color-mint: #d7e8e6;
+  --color-teal: #32a5b8;
+  --color-coral: #fd765b;
 
-  --color-background: #f3efe6;
-  --color-foreground: #121a18;
-  --color-card: #f8f4ec;
-  --color-card-foreground: #121a18;
-  --color-primary: #1e4a43;
-  --color-primary-foreground: #f8f4ec;
-  --color-secondary: #e7e1d4;
-  --color-secondary-foreground: #121a18;
-  --color-muted: #e7e1d4;
-  --color-muted-foreground: #4f5854;
-  --color-accent: #1e4a43;
-  --color-accent-foreground: #f8f4ec;
-  --color-border: #d6cfc0;
-  --color-input: #d6cfc0;
-  --color-ring: #1e4a43;
-  --color-destructive: #8f3d32;
-  --color-destructive-foreground: #f8f4ec;
+  --color-background: #ffffff;
+  --color-foreground: #0b1724;
+  --color-card: #ffffff;
+  --color-card-foreground: #0b1724;
+  --color-primary: #0b1724;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f5f4ef;
+  --color-secondary-foreground: #0b1724;
+  --color-muted: #f5f4ef;
+  --color-muted-foreground: #55606c;
+  --color-accent: #26655d;
+  --color-accent-foreground: #ffffff;
+  --color-border: #e4e2da;
+  --color-input: #d9d6cc;
+  --color-ring: #26655d;
+  --color-destructive: #b4412c;
+  --color-destructive-foreground: #ffffff;
 
-  --radius-xs: 0.125rem;
-  --radius-sm: 0.1875rem;
-  --radius-md: 0.25rem;
-  --radius-lg: 0.375rem;
-  --radius-xl: 0.5rem;
-  --radius-2xl: 0.5rem;
-  --radius-3xl: 0.625rem;
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
 
-  --text-display: clamp(2.75rem, 1.05rem + 6.2vw, 6.15rem);
-  --text-title: clamp(1.85rem, 1.2rem + 2.1vw, 3.15rem);
-  --text-lede: clamp(1.0625rem, 0.98rem + 0.35vw, 1.225rem);
+  --text-display: clamp(2.25rem, 1.25rem + 3.6vw, 4.25rem);
+  --text-title: clamp(1.6rem, 1.15rem + 1.5vw, 2.5rem);
+  --text-lede: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   --text-micro: 0.6875rem;
 
   --tracking-kicker: 0.18em;
@@ -82,9 +99,9 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-size: 1.03125rem;
-    line-height: 1.58;
-    letter-spacing: -0.011em;
+    font-size: 1rem;
+    line-height: 1.6;
+    letter-spacing: 0;
   }
 
   button:not(:disabled),
@@ -108,37 +125,47 @@
   }
 
   ::selection {
-    background-color: var(--color-sage);
-    color: var(--color-cream);
+    background-color: var(--color-sun);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-sun);
+    outline-offset: 3px;
+  }
+
+  :where(.bg-ink, .bg-sage, .bg-sage-deep, .bg-ink-soft, .on-dark) :focus-visible {
+    outline-color: var(--color-sun-light);
   }
 }
 
 @layer utilities {
   .font-display {
     font-family: var(--font-display);
-    font-optical-sizing: auto;
-    font-variation-settings: "opsz" 60;
-    letter-spacing: -0.032em;
-    font-weight: 500;
+    letter-spacing: -0.025em;
+    font-weight: 600;
   }
 
+  /* Emphasis in headlines is a colour highlight (AgeTech style), not italics. */
   .font-display em,
   .font-display i {
-    font-style: italic;
-    font-optical-sizing: auto;
-    font-variation-settings: "opsz" 72;
-    letter-spacing: -0.036em;
-    font-weight: 450;
+    font-style: normal;
+    color: var(--color-sage);
+  }
+
+  :where(.bg-ink, .bg-sage, .bg-sage-deep, .bg-ink-soft, .on-dark) .font-display em,
+  :where(.bg-ink, .bg-sage, .bg-sage-deep, .bg-ink-soft, .on-dark) .font-display i {
+    color: var(--color-sun-light);
   }
 
   .text-display {
     font-size: var(--text-display);
-    line-height: 0.94;
+    line-height: 1.06;
   }
 
   .text-title {
     font-size: var(--text-title);
-    line-height: 1.06;
+    line-height: 1.15;
   }
 
   .text-lede {
@@ -150,7 +177,7 @@
     font-size: var(--text-micro);
     letter-spacing: var(--tracking-kicker);
     text-transform: uppercase;
-    font-weight: 500;
+    font-weight: 600;
   }
 
   .max-w-page {
@@ -189,8 +216,9 @@
     position: relative;
   }
 
+  /* The old film-grain overlay is retired; flat brand surfaces only. */
   .texture::after {
-    content: "";
+    content: none;
     pointer-events: none;
     position: absolute;
     inset: 0;
@@ -200,6 +228,22 @@
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
     background-size: 180px;
   }
+}
+
+/* Soft brand glow used instead of photography on dark heroes and bands. */
+.brand-glow {
+  background-color: var(--color-ink);
+  background-image:
+    radial-gradient(60rem 36rem at 92% -10%, rgb(50 165 184 / 0.32), transparent 60%),
+    radial-gradient(40rem 30rem at 8% 120%, rgb(37 87 85 / 0.9), transparent 65%),
+    radial-gradient(28rem 20rem at 70% 110%, rgb(76 179 175 / 0.22), transparent 70%);
+}
+
+.brand-glow-teal {
+  background-color: var(--color-sage);
+  background-image:
+    radial-gradient(50rem 30rem at 100% 0%, rgb(50 165 184 / 0.35), transparent 60%),
+    radial-gradient(30rem 22rem at 0% 100%, rgb(11 23 36 / 0.45), transparent 70%);
 }
 
 @keyframes accordion-down {

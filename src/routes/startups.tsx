@@ -42,8 +42,7 @@ function StartupsPage() {
           </>
         }
         lede="ATIN is seed-first, with select later-stage opportunities, across the United States and Canada. There are no fees for startups."
-        image="/images/still-sunroom.jpg"
-        imageAlt="A quiet sunroom designed for independent living"
+        panel="No fees for startups. One line on the cap table."
         actions={
           <>
             <Button asChild size="lg">
