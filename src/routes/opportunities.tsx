@@ -8,12 +8,17 @@ import { Input } from "@/components/ui/input";
 import { DEALS, SECTORS, SITE, type DealStatus, type SectorName } from "@/lib/content";
 import { useWatchlist } from "@/lib/watchlist";
 import { cn } from "@/lib/utils";
+import { pageHead, pageTitle } from "@/lib/seo";
 
 type Search = {
   sector?: SectorName;
 };
 
 export const Route = createFileRoute("/opportunities")({
+  head: () => pageHead({
+    title: pageTitle("Portfolio"),
+    description: "Companies the AgeTech Investor Network has backed and featured, across financial wellbeing, independent living, health, and caregiving.",
+  }),
   validateSearch: (search: Record<string, unknown>): Search => ({
     sector: typeof search.sector === "string" ? (search.sector as SectorName) : undefined,
   }),

@@ -1,11 +1,13 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, Bookmark, BookmarkCheck } from "lucide-react";
 import { useEffect, useState } from "react";
+import { DealLogo } from "@/components/deals/deal-logo";
 import { Kicker } from "@/components/layout/kicker";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DEALS, SITE, getDeal } from "@/lib/content";
+import { pageHead } from "@/lib/seo";
 import { useWatchlist } from "@/lib/watchlist";
 
 export const Route = createFileRoute("/opportunities/$slug")({
@@ -14,6 +16,14 @@ export const Route = createFileRoute("/opportunities/$slug")({
     if (!deal) throw notFound();
     return { deal };
   },
+  head: ({ loaderData }) =>
+    loaderData
+      ? pageHead({
+          title: `${loaderData.deal.name} | ${SITE.name}`,
+          description: `${loaderData.deal.tagline} ${loaderData.deal.summary}`,
+          path: `/opportunities/${loaderData.deal.slug}`,
+        })
+      : {},
   component: DealPage,
 });
 
@@ -46,6 +56,7 @@ function DealPage() {
               <Badge variant="mist">{deal.status}</Badge>
               {deal.exit ? <Badge variant="ink">Exit</Badge> : null}
             </div>
+            <DealLogo deal={deal} className="mt-8 h-16 w-52" imgClassName="max-h-10" />
             <h1 className="font-display text-display mt-5 text-ink">{deal.name}</h1>
             <p className="mt-4 text-lg text-moss">{deal.tagline}</p>
             <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
@@ -54,7 +65,13 @@ function DealPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild>
                 <a href={SITE.portalUrl} target="_blank" rel="noreferrer">
-                  Portal
+                  Member portal
+                  <ArrowUpRight className="size-4" />
+                </a>
+              </Button>
+              <Button asChild variant="outline">
+                <a href={deal.website} target="_blank" rel="noreferrer">
+                  Company website
                   <ArrowUpRight className="size-4" />
                 </a>
               </Button>
