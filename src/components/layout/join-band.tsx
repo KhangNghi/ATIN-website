@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
+import { BrandArrow } from "@/components/brand/brand-arrow";
 import { Button } from "@/components/ui/button";
 import { SITE } from "@/lib/content";
 
@@ -11,20 +12,15 @@ export function JoinBand({
   lede?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-ink text-paper">
-      <img
-        src="/images/home-dusk.jpg"
-        alt=""
-        className="absolute inset-0 size-full object-cover opacity-45"
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/45" />
+    <section className="brand-glow on-dark relative isolate overflow-hidden text-paper">
+      <BrandArrow className="pointer-events-none absolute -right-16 -bottom-24 w-[26rem] text-paper/[0.06] sm:w-[34rem]" />
       <div className="page-x relative mx-auto flex max-w-page flex-col gap-8 py-20 sm:py-24 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-xl">
-          <h2 className="font-display text-display">{title}</h2>
+          <h2 className="font-display text-title">{title}</h2>
           <p className="mt-5 max-w-md text-mist">{lede}</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Button asChild variant="cream" size="lg">
+          <Button asChild variant="onDark" size="lg">
             <a href={SITE.inviteUrl} target="_blank" rel="noreferrer">
               {SITE.inviteLabel}
               <ArrowUpRight className="size-4" />

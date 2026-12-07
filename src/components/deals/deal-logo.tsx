@@ -14,7 +14,7 @@ export function DealLogo({
   return (
     <span
       className={cn(
-        "flex items-center justify-center bg-white px-4 py-3 shadow-border",
+        "flex items-center justify-center rounded-xl border border-linen bg-paper px-4 py-3",
         className,
       )}
     >

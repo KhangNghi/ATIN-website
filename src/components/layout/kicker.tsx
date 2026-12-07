@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 
+/** Eyebrow label: official ATIN green on light, light tint of the same green on dark. */
 export function Kicker({
   children,
   className,
@@ -10,20 +11,7 @@ export function Kicker({
   inverted?: boolean;
 }) {
   return (
-    <p
-      className={cn(
-        "flex items-center gap-3 text-micro",
-        inverted ? "text-mist" : "text-sage",
-        className,
-      )}
-    >
-      <span
-        className={cn(
-          "inline-block h-px w-6 shrink-0",
-          inverted ? "bg-mist/70" : "bg-sage/70",
-        )}
-        aria-hidden
-      />
+    <p className={cn("text-micro", inverted ? "text-sun-light" : "text-sage", className)}>
       {children}
     </p>
   );
