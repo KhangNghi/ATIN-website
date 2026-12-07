@@ -31,7 +31,7 @@ export function SiteFooter() {
       <div className="page-x relative mx-auto max-w-page pt-16 pb-10">
         <div className="grid gap-12 md:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
           <div>
-            <Logo inverted />
+            <Logo inverted size="lg" />
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-mist">
               Developed by {SITE.poweredBy} in collaboration with {SITE.partner}.
               A curated angel syndication platform for aging and longevity

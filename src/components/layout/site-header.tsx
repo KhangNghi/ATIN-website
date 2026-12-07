@@ -44,7 +44,7 @@ export function SiteHeader({ overHero = false }: { overHero?: boolean }) {
       className={cn(
         "fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color,color,backdrop-filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
         inverted
-          ? "border-transparent bg-transparent text-paper"
+          ? "border-transparent bg-gradient-to-b from-ink/75 via-ink/35 to-transparent text-paper"
           : "border-ink/8 bg-paper/88 text-ink backdrop-blur-md",
       )}
     >
@@ -63,7 +63,7 @@ export function SiteHeader({ overHero = false }: { overHero?: boolean }) {
                   inverted
                     ? active
                       ? "text-paper"
-                      : "text-mist hover:text-paper"
+                      : "text-paper/85 hover:text-paper"
                     : active
                       ? "text-ink"
                       : "text-moss hover:text-ink",
