@@ -44,8 +44,8 @@ export function SiteHeader({ overHero = false }: { overHero?: boolean }) {
       className={cn(
         "fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color,color,backdrop-filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
         inverted
-          ? "border-transparent bg-gradient-to-b from-ink/75 via-ink/35 to-transparent text-paper"
-          : "border-ink/8 bg-paper/88 text-ink backdrop-blur-md",
+          ? "border-transparent bg-transparent text-paper"
+          : "border-linen bg-paper/92 text-ink backdrop-blur-md",
       )}
     >
       <div className="page-x mx-auto flex h-[4.25rem] max-w-page items-center gap-6">
@@ -59,7 +59,7 @@ export function SiteHeader({ overHero = false }: { overHero?: boolean }) {
                 key={item.to}
                 to={item.to}
                 className={cn(
-                  "relative py-2 text-sm tracking-wide transition-colors duration-150",
+                  "relative py-2 text-sm font-medium transition-colors duration-150",
                   inverted
                     ? active
                       ? "text-paper"
@@ -73,8 +73,7 @@ export function SiteHeader({ overHero = false }: { overHero?: boolean }) {
                 {active ? (
                   <span
                     className={cn(
-                      "absolute inset-x-0 bottom-1 h-px",
-                      inverted ? "bg-paper/80" : "bg-ink",
+                      inverted ? "absolute inset-x-0 bottom-0.5 h-[3px] rounded-full bg-sun-light" : "absolute inset-x-0 bottom-0.5 h-[3px] rounded-full bg-sun",
                     )}
                   />
                 ) : null}
@@ -110,7 +109,7 @@ export function SiteHeader({ overHero = false }: { overHero?: boolean }) {
           </Button>
           <Button
             asChild
-            variant={inverted ? "mist" : "ink"}
+            variant={inverted ? "onDark" : "ink"}
             size="sm"
             className="hidden lg:inline-flex"
           >
