@@ -6,8 +6,14 @@ import { PageHero } from "@/components/layout/page-hero";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Button } from "@/components/ui/button";
 import { ANGEL_BENEFITS, SITE } from "@/lib/content";
+import { pageHead, pageTitle } from "@/lib/seo";
 
-export const Route = createFileRoute("/investors")({ component: InvestorsPage });
+export const Route = createFileRoute("/investors")({
+  head: () => pageHead({
+    title: pageTitle("For angels"),
+    description: "How accredited angels join ATIN: vetted AgeTech deal flow, SPV mechanics, founder Q&A, and deal-by-deal commitments.",
+  }),
+  component: InvestorsPage });
 
 const STEPS = [
   { title: "Join", text: "Use the public invite, create a profile, and confirm accredited-investor status." },

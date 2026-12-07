@@ -5,12 +5,25 @@ import { JoinBand } from "@/components/layout/join-band";
 import { Kicker } from "@/components/layout/kicker";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Button } from "@/components/ui/button";
-import { ANGEL_BENEFITS, COMMITTEE_LENSES, DEALS, SECTORS, SITE } from "@/lib/content";
+import { ANGEL_BENEFITS, COMMITTEE, COMMITTEE_LENSES, DEALS, SECTORS, SITE } from "@/lib/content";
+import { DealLogo } from "@/components/deals/deal-logo";
+import { MemberPhoto } from "@/components/committee/member-photo";
+import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/")({ component: Home });
+const PORTFOLIO_WORDS: Record<number, string> = {
+  4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten",
+};
+
+export const Route = createFileRoute("/")({
+  head: () => pageHead({
+    title: SITE.name + " | Angel syndicate for aging and longevity tech",
+    description: "A curated angel syndicate by AgeTech Capital with the AgeTech Collaborative™ from AARP. Committee-vetted seed deals in aging and longevity technology.",
+  }),
+  component: Home });
 
 function Home() {
   const featured = DEALS.filter((d) => d.featured);
+  const portfolio = DEALS.filter((d) => d.status === "In portfolio");
   const lead = featured[0];
   const rest = featured.slice(1);
 
@@ -75,10 +88,27 @@ function Home() {
       <section className="texture bg-paper">
         <div className="page-x mx-auto max-w-page py-16 sm:py-20">
           <p className="font-display max-w-4xl text-[1.65rem] leading-snug text-ink sm:text-[2.05rem] sm:leading-[1.2]">
-            <em>Four</em> thesis verticals. <em>Six</em> companies in the
-            portfolio. Seed-first, with select later-stage, across the United
-            States and Canada.
+            <em>Four</em> thesis verticals. <em>{PORTFOLIO_WORDS[portfolio.length] ?? portfolio.length}</em>{" "}
+            companies in the portfolio. Seed-first, with select later-stage,
+            across the United States and Canada.
           </p>
+          <ul
+            className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
+            aria-label="Portfolio companies"
+          >
+            {portfolio.map((deal) => (
+              <li key={deal.slug}>
+                <Link
+                  to="/opportunities/$slug"
+                  params={{ slug: deal.slug }}
+                  className="block no-underline"
+                  aria-label={`${deal.name}: ${deal.tagline}`}
+                >
+                  <DealLogo deal={deal} className="h-20 w-full" imgClassName="max-h-9" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -201,6 +231,17 @@ function Home() {
               </Link>
             </Button>
           </div>
+          <ul className="mt-14 grid grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-6" aria-label="Committee members">
+            {COMMITTEE.filter((m) => m.photo).map((member) => (
+              <li key={member.name} className="text-center">
+                <Link to="/committee" className="group block no-underline">
+                  <MemberPhoto member={member} className="mx-auto w-20 transition-transform duration-300 group-hover:scale-[1.03] sm:w-24" />
+                  <p className="font-display mt-3 text-lg leading-tight text-ink">{member.name}</p>
+                  <p className="mt-1 text-xs text-moss">{member.lens} · {member.org.name}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

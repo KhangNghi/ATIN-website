@@ -17,8 +17,14 @@ import { PageHero } from "@/components/layout/page-hero";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Button } from "@/components/ui/button";
 import { MARKET_ECONOMY, MARKET_SPEND, SECTORS } from "@/lib/content";
+import { pageHead, pageTitle } from "@/lib/seo";
 
-export const Route = createFileRoute("/market")({ component: MarketPage });
+export const Route = createFileRoute("/market")({
+  head: () => pageHead({
+    title: pageTitle("Market"),
+    description: "The 50+ economy and the AgeTech sector map behind the AgeTech Investor Network thesis.",
+  }),
+  component: MarketPage });
 
 const chartAxis = { fill: "var(--color-moss)", fontSize: 12 };
 const tooltipStyle = {
